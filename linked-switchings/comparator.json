@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "LinkedSwitching.exists_linked_pair",
+    "LinkedSwitching.controllable_hasFactors",
+    "LinkedSwitching.sameData_iff",
+    "LinkedSwitching.singleSwitching_sameData",
+    "LinkedSwitching.two_factors",
+    "LinkedSwitching.three_factors",
+    "LinkedSwitching.singleSwitching_of_two_classes",
+    "LinkedSwitching.reconstructible_of_rank",
+    "LinkedSwitching.sameData_of_two_reflections"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

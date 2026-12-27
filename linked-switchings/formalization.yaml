@@ -1,0 +1,181 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Linked switchings and the spectral reconstruction of controllable graphs"
+  description: >-
+    Two graphs on the same vertices have the same data if their adjacency matrices have equal characteristic polynomials, also after any
+    one vertex is deleted from both. With exactly two irreducible factors, graphs with the same data arise from a division of the vertices into
+    two classes (Wang and Xu), called a single switching here. This project proves that single switchings do not suffice for three factors. For
+    every k there are two non-isomorphic controllable graphs on 41 * 2^k vertices with the same data, whose characteristic
+    polynomial is a product of three distinct irreducible factors of degrees 3 * 2^k, 3 * 2^k and 35 * 2^k, such that no single switching of
+    the first graph, for any set of factors, gives any other graph. For any number of distinct factors it also describes all graphs with the same data, gives the
+    explicit form for two and three factors, a sufficient condition for a graph to be determined by its data, and a general form of the construction. The question which controllable graphs are determined by these data is not
+    answered. The mathematics and the Lean code were produced by AI systems and have not been refereed.
+  authors:
+    - "Sean Mansfield"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Sean Mansfield"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C50", "05C60", "11T06"]
+
+sources:
+  - title: "Controllable graphs with the same deleted spectra and no single switching (first presented in this repository)"
+    type: original-proof
+    relationship: other
+    note: >-
+      The statements and proofs were produced with AI systems in this project and have not been published elsewhere. An unpublished
+      manuscript by the same author contains the proofs on paper and computations. A literature search did not find the results, except the case of two factors, which is due to Wang and Xu. The search
+      was not exhaustive, and novelty has not been established.
+  - title: "The spectral reconstruction problem revisited"
+    authors: ["W. Lv", "W. Wang", "W. Wang", "H. Zhang"]
+    location: "Linear Algebra Appl. 729 (2026) 1-23"
+    type: paper
+    relationship: background
+    note: "Asks which controllable graphs are determined by the data. Available to us only in part."
+  - title: "Some results on the spectral reconstruction problem"
+    authors: ["W. Wang", "C.-X. Xu"]
+    location: "Linear Algebra Appl. 427 (2007) 151-159"
+    type: paper
+    relationship: background
+    note: "Two irreducible factors; the argument on signs."
+  - title: "On a conjecture of He concerning the spectral reconstruction of matrices"
+    authors: ["W. Wang", "Z. Xu"]
+    location: "J. Algebraic Combin. 30 (2009) 311-321"
+    type: paper
+    relationship: background
+    note: "Characterizes the case of two irreducible factors. Available to us only in part."
+  - title: "All the king's horses. A guide to reconstruction"
+    authors: ["W. T. Tutte"]
+    location: "in: Graph Theory and Related Topics, Academic Press, 1979, 15-33"
+    type: other
+    relationship: background
+    note: "The case of an irreducible characteristic polynomial."
+  - title: "The overgraphs of generalized cospectral controllable graphs"
+    authors: ["A. Farrugia"]
+    location: "Electron. J. Combin. 26(1) (2019) P1.14"
+    type: paper
+    relationship: background
+    note: "Extension of an orthogonal similarity between two graphs to larger graphs."
+  - title: "Note on graphs with irreducible characteristic polynomials"
+    authors: ["Q. Yu", "F. Liu", "H. Zhang", "Z. Heng"]
+    location: "Linear Algebra Appl. 629 (2021) 72-86"
+    type: paper
+    relationship: background
+    note: "Attaching leaves to construct graphs with irreducible characteristic polynomial."
+  - title: "On irreducible polynomials of certain types in finite fields"
+    authors: ["S. D. Cohen"]
+    location: "Proc. Cambridge Philos. Soc. 66 (1969) 335-344"
+    type: paper
+    relationship: background
+    note: "Irreducibility under substitutions of the kind used here."
+  - title: "On the construction of irreducible self-reciprocal polynomials over finite fields"
+    authors: ["H. Meyn"]
+    location: "Appl. Algebra Engrg. Comm. Comput. 1 (1990) 43-53"
+    type: paper
+    relationship: background
+    note: "Iteration of such substitutions."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    All nine theorems in Challenge.lean are fully proved, including all computations for the graph on 41 vertices. They contain all theorems of the manuscript. The
+    programs in the directory supplement and the counts obtained with them are not part of the formal proof.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI agent with a shell. It found the first linked pair (27 vertices, not controllable), wrote all Lean code, the programs and the
+        documentation, and took part in the written proof and the literature search.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud container"
+      prompting_notes: "The human author set goals and constraints, relayed reviews between the two AI systems and decided how to proceed."
+    - method: other
+      models: ["ChatGPT (OpenAI)"]
+      framework: "chat"
+      tool_setup: >-
+        It found the first controllable pair and the infinite family with its proof on paper, and checked written arguments. It has not run
+        the Lean files.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "n/a"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    The human author directed the project. The author is not a mathematician and did not
+    write or personally check the mathematics or the Lean code. Exact model versions are not listed; more than one was used during the project.
+
+fidelity:
+  divergences: >-
+    No published source is formalized. The theorems are meant to say the same as the theorems of the author's unpublished manuscript; the README compares them. A set of
+    factors is represented by the product of the factors in it.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "ChatGPT (OpenAI): written proof; comparison of the formal statements with the manuscript, without running the files"
+  notes: "No human mathematician has reviewed the statements or the proofs. Claude wrote the formal statements, so its own comparison is not independent."
+
+alignment:
+  namespace: "LinkedSwitching"
+  statements:
+    - source: "README, main theorem"
+      lean: "LinkedSwitching.exists_linked_pair"
+      module: "Solution"
+      status: "proved"
+      note: "Polynomials and matrices are over the rationals. A set of factors is given by their product, a monic divisor of the characteristic polynomial."
+    - source: "README, distinct factors"
+      lean: "LinkedSwitching.controllable_hasFactors"
+      module: "Solution"
+      status: "proved"
+      note: "For every controllable graph."
+    - source: "README, all graphs with the same data"
+      lean: "LinkedSwitching.sameData_iff"
+      module: "Solution"
+      status: "proved"
+      note: "Theorem 3 of the manuscript. Any finite number of factors."
+    - source: "README, a single switching has the same data"
+      lean: "LinkedSwitching.singleSwitching_sameData"
+      module: "Solution"
+      status: "proved"
+      note: "For any set of factors."
+    - source: "README, two factors"
+      lean: "LinkedSwitching.two_factors"
+      module: "Solution"
+      status: "proved"
+      note: "Known (Wang and Xu)."
+    - source: "README, three factors"
+      lean: "LinkedSwitching.three_factors"
+      module: "Solution"
+      status: "proved"
+      note: "Theorem 4 of the manuscript."
+    - source: "README, at most two classes"
+      lean: "LinkedSwitching.singleSwitching_of_two_classes"
+      module: "Solution"
+      status: "proved"
+      note: "Last sentence of Theorem 4 of the manuscript."
+    - source: "README, rank condition"
+      lean: "LinkedSwitching.reconstructible_of_rank"
+      module: "Solution"
+      status: "proved"
+      note: "Theorem 5 of the manuscript. The rows for the cycles are all elements of the cycle space."
+    - source: "README, two reflections"
+      lean: "LinkedSwitching.sameData_of_two_reflections"
+      module: "Solution"
+      status: "proved"
+      note: "Theorem 6 of the manuscript, without two assumptions that are not needed."
+
+acknowledgements: "Lean, Mathlib and the Palomar starter repository."
