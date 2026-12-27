@@ -1,0 +1,159 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Cospectral networks with very different blow-up thresholds"
+  description: >-
+    On a finite connected weighted graph with Laplacian L, consider the equation u' = -Lu - cu + u^2 with damping c > 0 and
+    with initial data of size a at a single vertex v. Small disturbances die out and large ones blow up in finite time. The
+    spectrum of L and the spectrum of L with the row and column of v deleted determine the linear response at v. This
+    project proves that they do not determine the size at which blow-up begins, not even up to a constant factor. For every c > 0 and every B there are
+    two connected weighted graphs of equal order, with the same two spectra and the same linear response, whose critical sizes
+    differ by a factor larger than B. It also proves that the critical size exists and is unique for every connected weighted graph,
+    and that the two spectra determine the linear response. The graphs have real edge weights, and nothing is claimed about unweighted graphs.
+    The mathematics and the Lean code were produced by AI systems and have not been refereed.
+  authors:
+    - "Sean Mansfield"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Sean Mansfield"
+
+classification:
+  arxiv: ["math.DS", "math.CO"]
+  msc2020: ["35R02", "05C50", "34C11", "35B44"]
+
+sources:
+  - title: "Unbounded separation of blow-up thresholds for networks with equal Laplacian spectra (first presented in this repository)"
+    type: original-proof
+    relationship: other
+    note: >-
+      The statement and proof were produced with AI systems in this project and have not been published elsewhere. An unpublished
+      manuscript by the same author contains the proof on paper and further results. A literature search did not find the result. The search was
+      not exhaustive, and novelty has not been established.
+  - title: "Passive network synthesis"
+    authors: ["J. E. Storer"]
+    location: "McGraw-Hill, New York, 1957"
+    type: book
+    relationship: background
+    note: "Classical equivalence of Foster and Cauer networks, which is the equivalence of star and chain used here."
+  - title: "Message order selects opposite collective opinions on Laplacian-cospectral networks"
+    authors: ["R. Niu", "X. Shu", "Y. Zhao"]
+    id: "arXiv:2608.20704"
+    type: paper
+    relationship: background
+    note: "Different nonlinear behavior on two cospectral graphs, for a bistable system with initial data spread over all vertices."
+  - title: "Identifiability of Cauer thermal networks"
+    authors: ["E. Schulz", "C. Strössner", "C. Grötzbach"]
+    id: "arXiv:2612.27123"
+    type: paper
+    relationship: background
+    note: "Which data determine a Cauer network."
+  - title: "The existence and nonexistence of global solutions for a semilinear heat equation on graphs"
+    authors: ["Y. Lin", "Y. Wu"]
+    location: "Calc. Var. Partial Differential Equations 56 (2017) 102"
+    type: paper
+    relationship: background
+    note: "Conditions for blow-up on a given graph."
+  - title: "A new condition for blow-up solutions to discrete semilinear heat equations on networks"
+    authors: ["S.-Y. Chung", "M.-J. Choi"]
+    id: "arXiv:1706.03494"
+    type: paper
+    relationship: background
+    note: "Conditions for blow-up on a given network."
+  - title: "Blow-up and global existence for semilinear parabolic equations on infinite graphs"
+    authors: ["G. Grillo", "G. Meglioli", "F. Punzo"]
+    id: "arXiv:2406.15069"
+    location: "Calc. Var. Partial Differential Equations 65 (2026) 114"
+    type: paper
+    relationship: background
+  - title: "On a semilinear heat equation on infinite graphs I: blow-up for large initial data"
+    authors: ["F. Punzo", "F. Zucchero"]
+    id: "arXiv:2603.24110"
+    type: paper
+    relationship: background
+
+related_formalizations: []
+
+status:
+  scope: >-
+    All six theorems in Challenge.lean are fully proved. The numerical programs in the directory supplement are not part of the
+    formal proof. Further results of the unpublished manuscript are not formalized and not claimed here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI agent with a shell. It proposed the pair of star and chain, and wrote all Lean code, the numerical programs and the documentation. It
+        also took part in the written proof and the literature search.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud container"
+      prompting_notes: "The human author set goals and constraints, relayed reviews between the two AI systems and decided how to proceed."
+    - method: other
+      models: ["ChatGPT (OpenAI)"]
+      framework: "chat"
+      tool_setup: >-
+        It proposed the chain of slower and slower stages and the completion to cospectral graphs, and checked written arguments. It compared the
+        formal statement exists_separated_pair with the theorem on paper, but did not run the files.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "n/a"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    The human author directed the project, asked the starting question and is responsible for the repository. The author is not a
+    mathematician and did not write or personally check the mathematics or the Lean code. Exact model versions are not listed; more than one was used during the project.
+
+fidelity:
+  divergences: >-
+    No published source is formalized. The main theorem is meant to say the same as Theorem 3 of the author's unpublished manuscript; the
+    README compares the two. The proof of the existence of the critical size differs from the one in the manuscript.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "ChatGPT (OpenAI): written proof, and the formal statement exists_separated_pair"
+  notes: "No human mathematician has reviewed the statements or the proof. The other five formal statements were not part of the ChatGPT review."
+
+alignment:
+  namespace: "BlowupThresholds"
+  statements:
+    - source: "README, main theorem"
+      lean: "BlowupThresholds.exists_criticalSize_gt"
+      module: "Solution"
+      status: "proved"
+      note: "Equality of spectra is equality of characteristic polynomials over the reals."
+    - source: "README, solutions are unique"
+      lean: "BlowupThresholds.isSolution_unique"
+      module: "Solution"
+      status: "proved"
+      note: "A solution on [0, T] is continuous there and satisfies the equation on (0, T)."
+    - source: "README, blow-up means growth to infinity"
+      lean: "BlowupThresholds.blowsUp_iff"
+      module: "Solution"
+      status: "proved"
+      note: "For initial sizes a >= 0."
+    - source: "README, the critical size exists and is unique"
+      lean: "BlowupThresholds.existsUnique_criticalSize"
+      module: "Solution"
+      status: "proved"
+      note: "Nothing is said about the initial size exactly at the critical size."
+    - source: "README, the two spectra determine the linear response"
+      lean: "BlowupThresholds.linearResponse_eq"
+      module: "Solution"
+      status: "proved"
+      note: "The linear response is an entry of Mathlib's matrix exponential."
+    - source: "README, separation without critical sizes"
+      lean: "BlowupThresholds.exists_separated_pair"
+      module: "Solution"
+      status: "proved"
+      note: "Equality of spectra is equality of characteristic polynomials over the reals."
+
+acknowledgements: "Lean, Mathlib and the Palomar starter repository."

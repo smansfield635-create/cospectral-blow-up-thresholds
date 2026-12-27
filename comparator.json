@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "BlowupThresholds.isSolution_unique",
+    "BlowupThresholds.blowsUp_iff",
+    "BlowupThresholds.existsUnique_criticalSize",
+    "BlowupThresholds.linearResponse_eq",
+    "BlowupThresholds.exists_separated_pair",
+    "BlowupThresholds.exists_criticalSize_gt"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
